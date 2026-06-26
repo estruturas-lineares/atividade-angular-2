@@ -1,0 +1,9 @@
+<p>palestrantes-page works!</p>
+
+<ul>
+  @for (palestrante of palestrantes(); track palestrante.id) {
+    <li>
+      {{ palestrante.nome }}
+    </li>
+  }
+</ul>
