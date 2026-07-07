@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Palestrante, PalestranteService } from '../palestrante-service';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { interval } from 'rxjs';
 
 @Component({
   selector: 'app-palestrantes-page',
@@ -16,7 +17,7 @@ export class PalestrantesPage {
   ngOnInit() {
     this.palestrantesService.buscarPalestrantes().subscribe({
       next: (data) => this.palestrantes.set(data),
-      error: () => this.palestrantes.set(null),
+      error: () => this.palestrantes.set([]),
     });
   }
 }
